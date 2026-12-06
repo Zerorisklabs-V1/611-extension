@@ -1,0 +1,246 @@
+/* 611 独立设置页与更新日志页样式（1:1 对齐原版 560px 居中深色金调卡片） */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 36px 16px;
+  color: #e7e9ea;
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #2a1f08 0%, #0b0c0e 55%) fixed, #0b0c0e;
+}
+
+a { color: #1d9bf0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; }
+
+.opt-main {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.opt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.opt-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #fffbeb 0%, #fde68a 45%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.opt-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5);
+}
+.opt-site {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fcd38d !important;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: rgba(245, 158, 11, 0.08);
+  text-decoration: none !important;
+}
+.opt-site:hover { background: rgba(245, 158, 11, 0.16); }
+
+.opt-sub {
+  margin: 6px 0 22px;
+  font-size: 13px;
+  color: #8b98a5;
+}
+
+.opt-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.opt-card.cur {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.opt-h {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #c9a46a;
+  font-weight: 700;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.opt-who {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.opt-who-state { font-size: 15px; font-weight: 700; color: #cfd9de; }
+.opt-who-state.ok { color: #00ba7c; }
+.opt-who-state.err { color: #ff6b74; }
+.opt-who-sub { font-size: 12px; color: #8b98a5; }
+
+.opt-field { margin-top: 10px; }
+.opt-field label { display: block; font-size: 12px; color: #8b98a5; margin-bottom: 4px; }
+.opt-inp-row { display: flex; gap: 8px; }
+.opt-inp {
+  flex: 1;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #2f3336;
+  background: #0f1114;
+  color: #e7e9ea;
+  padding: 0 12px;
+  font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  outline: none;
+}
+.opt-inp:focus { border-color: #f59e0b; }
+.opt-area {
+  width: 100%;
+  min-height: 76px;
+  border-radius: 10px;
+  border: 1px solid #2f3336;
+  background: #0f1114;
+  color: #e7e9ea;
+  padding: 8px 12px;
+  font: 13px/1.5 inherit;
+  outline: none;
+  resize: vertical;
+}
+.opt-area:focus { border-color: #f59e0b; }
+
+.opt-btn {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #3b1d00;
+  font-weight: 800;
+  font-size: 13px;
+}
+.opt-btn:hover { filter: brightness(1.05); }
+.opt-gh {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #2f3336;
+  background: transparent;
+  color: #cfd9de;
+  font-size: 12px;
+  font-weight: 600;
+}
+.opt-gh:hover { background: rgba(255, 255, 255, 0.06); }
+
+/* 40×24 琥珀金拨动开关 */
+.opt-tg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.opt-tg:first-of-type { border-top: 0; padding-top: 2px; }
+.opt-tg-t { font-size: 14px; font-weight: 600; color: #e7e9ea; }
+.opt-tg-d { font-size: 12px; color: #8b98a5; margin-top: 2px; }
+
+.opt-sw {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 999px;
+  background: #2f3336;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.opt-sw::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: left 0.15s;
+}
+.opt-sw:checked { background: #f59e0b; }
+.opt-sw:checked::after { left: 19px; }
+
+.opt-notes-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.opt-note-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+}
+.opt-note-h { font-family: ui-monospace, Menlo, monospace; color: #fcd38d; flex: none; }
+.opt-note-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #cfd9de; }
+
+details.opt-card { padding: 0; }
+details.opt-card > summary {
+  list-style: none;
+  padding: 16px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8b98a5;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+details.opt-card > summary::-webkit-details-marker { display: none; }
+.opt-adv-body { padding: 0 20px 18px; }
+.opt-adv-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.opt-msg { margin-top: 8px; font-size: 12px; color: #00ba7c; }
+.opt-msg.err { color: #ff6b74; }
+
+.opt-ft {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #8b98a5;
+}
+
+/* Changelog 版本卡片 */
+.cl-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cl-ver { font-size: 16px; font-weight: 800; color: #fcd38d; }
+.cl-now {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #3b1d00;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cl-date { margin-left: auto; font-size: 12px; color: #71767b; }
+.cl-ul { margin: 0; padding-left: 18px; font-size: 13px; color: #cfd9de; }
+.cl-ul li + li { margin-top: 4px; }
+.cl-ul li::marker { color: #c9a46a; }

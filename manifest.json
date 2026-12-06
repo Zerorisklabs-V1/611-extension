@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "611",
+  "description": "在 X 上看清谁在背书：个人主页显示多少知名加密 KOL 关注了他，推文头像旁显示 KOL 排名和头衔，悬停查看详细数据。数据来自 611。",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "alarms", "scripting", "activeTab"],
+  "optional_permissions": ["notifications"],
+  "host_permissions": ["https://611.zerorisklabs.xyz/*", "http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["<all_urls>"],
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "611",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://mobile.x.com/*", "https://mobile.twitter.com/*"],
+      "js": ["content-x.js"],
+      "css": ["content-x.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://mobile.x.com/*", "https://mobile.twitter.com/*"],
+      "resources": ["icons/icon-128.png", "icons/icon-48.png"]
+    }
+  ]
+}
